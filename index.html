@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Curiosity Finder</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="app">
+
+    <header class="topbar">
+      <div class="brand">
+        <div class="title">Curiosity Finder</div>
+        <div class="subtitle">Built to encourage and strengthen memory reinforcement.</div>
+      </div>
+
+      <div class="top-actions">
+        <button id="players" class="ghost">Players</button>
+        <button id="nextPlayer" class="ghost">Next Player</button>
+        <button id="newCard" class="primary">New Card</button>
+        <button id="reset" class="danger">Reset</button>
+      </div>
+    </header>
+
+    <main class="grid">
+      <!-- LEFT: game -->
+      <section class="panel">
+        <div class="row">
+          <label class="label" for="topic">Topic</label>
+          <select id="topic" class="select">
+            <option value="mix">Mix</option>
+            <option value="psychology">Psychology</option>
+            <option value="science">Science</option>
+            <option value="history">History</option>
+            <option value="mathematics">Mathematics</option>
+            <option value="physics">Physics</option>
+          </select>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-label">Player</div>
+            <div class="stat-value" id="playerName">Player 1</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Points</div>
+            <div class="stat-value" id="points">0</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Badge</div>
+            <div class="stat-value" id="badge">Seed 🌱</div>
+          </div>
+        </div>
+
+        <!-- Badge Progress -->
+        <div class="progress-card">
+          <div class="progress-top">
+            <div class="progress-title">Badge Progress</div>
+            <div class="progress-meta" id="nextBadgeText">—</div>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="badgeFill"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-meta">
+            <span class="pill" id="cardTopic">—</span>
+          </div>
+
+          <!-- Prompt on top -->
+          <div class="prompt" id="fact">Click “New Card” to start.</div>
+          <!-- Fact below -->
+          <div class="fact" id="promptText"></div>
+        </div>
+
+        <div class="actions">
+          <button id="gotIt" class="ghost" disabled>Got it (+10)</button>
+          <button id="more" class="ghost" disabled>Tell me more (+15)</button>
+          <button id="save" class="ghost" disabled>Save ★</button>
+        </div>
+
+        <div class="reward" id="rewardPop"></div>
+      </section>
+
+      <!-- RIGHT: leaderboard -->
+      <section class="panel">
+        <div class="lb-header">
+          <h3>Leaderboard</h3>
+          <button id="clearFav" class="ghost">Clear</button>
+        </div>
+
+        <ul id="leaderboard" class="list"></ul>
+      </section>
+    </main>
+  </div>
+
+  <!-- Players Modal -->
+  <div id="playersModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>Players</h2>
+        <button id="playersClose" class="ghost">✕</button>
+      </div>
+
+      <label class="modal-label" for="playerCount">How many players? (2–6)</label>
+      <input id="playerCount" class="modal-input" type="number" min="2" max="6" value="2" />
+
+      <div id="nameFields" class="name-fields"></div>
+
+      <div class="modal-actions">
+        <button id="playersCancel" class="ghost">Cancel</button>
+        <button id="playersSave" class="primary">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
